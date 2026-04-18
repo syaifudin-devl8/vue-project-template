@@ -1,0 +1,56 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Syaifudin Admin",
+      "email": "admin@example.com",
+      "password": "admin123",
+      "role": "admin",
+      "avatar": "SA",
+      "title": "Super Admin"
+    },
+    {
+      "id": 2,
+      "name": "Rina User",
+      "email": "user@example.com",
+      "password": "user123",
+      "role": "user",
+      "avatar": "RU",
+      "title": "Operator"
+    }
+  ],
+  "roles": [
+    {
+      "id": "admin",
+      "name": "Administrator",
+      "description": "Full access to dashboard, data, settings, and UAC.",
+      "permissions": [
+        "dashboard.view",
+        "products.view",
+        "products.manage",
+        "orders.view",
+        "orders.manage",
+        "customers.view",
+        "customers.manage",
+        "settings.view",
+        "user-panel.view",
+        "uac.manage",
+        "ai-chat.view",
+        "api-keys.manage"
+      ]
+    },
+    {
+      "id": "user",
+      "name": "User",
+      "description": "Basic access for daily operations.",
+      "permissions": [
+        "dashboard.view",
+        "products.view",
+        "orders.view",
+        "customers.view",
+        "user-panel.view",
+        "ai-chat.view"
+      ]
+    }
+  ]
+}
