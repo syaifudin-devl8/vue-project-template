@@ -26,6 +26,10 @@
       "description": "Full access to dashboard, data, settings, and UAC.",
       "permissions": [
         "dashboard.view",
+        "data-management.view",
+        "data-engineer.view",
+        "data-scheduler.view",
+        "data-pipeline.view",
         "products.view",
         "products.manage",
         "orders.view",
@@ -36,6 +40,7 @@
         "user-panel.view",
         "uac.manage",
         "ai-chat.view",
+        "rag.view",
         "api-keys.manage"
       ]
     },
@@ -45,11 +50,16 @@
       "description": "Basic access for daily operations.",
       "permissions": [
         "dashboard.view",
+        "data-management.view",
+        "data-engineer.view",
+        "data-scheduler.view",
+        "data-pipeline.view",
         "products.view",
         "orders.view",
         "customers.view",
         "user-panel.view",
-        "ai-chat.view"
+        "ai-chat.view",
+        "rag.view"
       ]
     }
   ]

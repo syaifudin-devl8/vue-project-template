@@ -2,7 +2,7 @@
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { useAuth } from '@/composables/useAuth'
+import { useAuth } from '@/modules/auth/composables/useAuth'
 
 const form = reactive({
   email: 'admin@example.com',

@@ -3,7 +3,7 @@ import AppConfirmDialog from '@/components/ui/AppConfirmDialog.vue'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import SectionCard from '@/components/ui/SectionCard.vue'
 import StatCard from '@/components/ui/StatCard.vue'
-import { useApiKeys } from '@/composables/useApiKeys'
+import { useApiKeys } from '@/modules/administration/composables/useApiKeys'
 
 const {
   createKey,

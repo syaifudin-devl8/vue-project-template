@@ -2,7 +2,7 @@
 import { useRouter } from 'vue-router'
 import { useDisplay } from 'vuetify'
 
-import { useAuth } from '@/composables/useAuth'
+import { useAuth } from '@/modules/auth/composables/useAuth'
 
 defineProps({
   title: {
@@ -96,8 +96,12 @@ const menuItems = [
 <style scoped>
 .topbar {
   padding: 0 14px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(248, 250, 252, 0.92)),
+    rgba(243, 244, 246, 0.86);
   backdrop-filter: saturate(180%) blur(10px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
 }
 
 .topbar__eyebrow,
@@ -122,6 +126,11 @@ const menuItems = [
   max-width: 220px;
 }
 
+.topbar__search :deep(.v-field) {
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.08);
+}
+
 .topbar__avatar {
   color: #ffffff;
   font-size: 0.8rem;
@@ -137,6 +146,12 @@ const menuItems = [
 
 .topbar__menu {
   border: 1px solid #e5e7eb;
+  box-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
+}
+
+:deep(.topbar .v-btn--variant-text),
+:deep(.topbar .v-btn--variant-tonal) {
+  background: rgba(255, 255, 255, 0.58);
 }
 
 @media (max-width: 960px) {

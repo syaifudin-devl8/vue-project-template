@@ -3,7 +3,7 @@ import AppDataTable from '@/components/ui/AppDataTable.vue'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import SectionCard from '@/components/ui/SectionCard.vue'
 import StatCard from '@/components/ui/StatCard.vue'
-import { useOrderOperations } from '@/composables/useMockOperations'
+import { useOrderOperations } from '@/modules/operations/composables/useMockOperations'
 
 const headers = [
   { key: 'code', label: 'Order ID' },

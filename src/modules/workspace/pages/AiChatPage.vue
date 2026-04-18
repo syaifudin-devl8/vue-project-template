@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 import PageHeader from '@/components/ui/PageHeader.vue'
 import SectionCard from '@/components/ui/SectionCard.vue'
-import { useAiChat } from '@/composables/useAiChat'
+import { useAiChat } from '@/modules/workspace/composables/useAiChat'
 
 const {
   activeThread,

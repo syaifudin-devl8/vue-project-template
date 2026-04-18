@@ -7,7 +7,7 @@ import AdminSidebar from '@/components/layout/AdminSidebar.vue'
 import AdminTopbar from '@/components/layout/AdminTopbar.vue'
 import UserPanelDrawer from '@/components/layout/UserPanelDrawer.vue'
 import AppConfirmDialog from '@/components/ui/AppConfirmDialog.vue'
-import { useAuth } from '@/composables/useAuth'
+import { useAuth } from '@/modules/auth/composables/useAuth'
 
 const { smAndDown } = useDisplay()
 const drawer = ref(true)
@@ -70,7 +70,9 @@ function handleLogout() {
 
 <style scoped>
 .admin-app {
-  background: #f3f4f6;
+  background:
+    radial-gradient(circle at top left, rgba(148, 163, 184, 0.12), transparent 24%),
+    linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
   min-height: 100vh;
 }
 

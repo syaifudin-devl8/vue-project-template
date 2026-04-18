@@ -3,76 +3,31 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDisplay } from 'vuetify'
 
-import { useAuth } from '@/composables/useAuth'
+import { useNavigation } from '@/composables/useNavigation'
+import { useAuth } from '@/modules/auth/composables/useAuth'
 
 const drawer = defineModel({ type: Boolean, default: true })
 const route = useRoute()
 const { smAndDown } = useDisplay()
-const { can, currentUser } = useAuth()
+const { currentUser } = useAuth()
+const { navigationGroups } = useNavigation()
 const openedGroups = ref([])
-
-const menuGroups = [
-  {
-    id: 'core',
-    title: 'Core',
-    icon: 'mdi-view-grid-outline',
-    children: [{ title: 'Dashboard', to: '/', icon: 'mdi-view-dashboard-outline', permission: 'dashboard.view' }],
-  },
-  {
-    id: 'operations',
-    title: 'Operations',
-    icon: 'mdi-briefcase-outline',
-    children: [
-      { title: 'Products', to: '/products', icon: 'mdi-package-variant-closed', permission: 'products.view' },
-      { title: 'Orders', to: '/orders', icon: 'mdi-receipt-text-outline', permission: 'orders.view' },
-      { title: 'Customers', to: '/customers', icon: 'mdi-account-group-outline', permission: 'customers.view' },
-    ],
-  },
-  {
-    id: 'workspace',
-    title: 'Workspace',
-    icon: 'mdi-layers-triple-outline',
-    children: [
-      { title: 'User Panel', to: '/user-panel', icon: 'mdi-account-circle-outline', permission: 'user-panel.view' },
-      { title: 'AI Chat', to: '/ai-chat', icon: 'mdi-robot-outline', permission: 'ai-chat.view' },
-    ],
-  },
-  {
-    id: 'administration',
-    title: 'Administration',
-    icon: 'mdi-shield-outline',
-    children: [
-      { title: 'API Keys', to: '/api-keys', icon: 'mdi-key-outline', permission: 'api-keys.manage' },
-      { title: 'Settings', to: '/settings', icon: 'mdi-cog-outline', permission: 'settings.view' },
-      { title: 'UAC Management', to: '/uac-management', icon: 'mdi-shield-account-outline', permission: 'uac.manage' },
-    ],
-  },
-]
-
-const activePath = computed(() => route.path)
-const visibleMenuGroups = computed(() =>
-  menuGroups
-    .map((group) => ({
-      ...group,
-      children: group.children.filter((item) => can(item.permission)),
-    }))
-    .filter((group) => group.children.length),
-)
+const activeRouteName = computed(() => route.name)
 
 function syncOpenedGroups() {
-  const current = visibleMenuGroups.value.find((group) =>
-    group.children.some((item) => item.to === route.path),
+  const current = navigationGroups.value.find((group) =>
+    group.children.some((item) => item.name === activeRouteName.value),
   )
 
   if (!current) {
-    openedGroups.value = visibleMenuGroups.value[0] ? [visibleMenuGroups.value[0].id] : []
+    openedGroups.value = navigationGroups.value[0] ? [navigationGroups.value[0].id] : []
     return
   }
 
   openedGroups.value = Array.from(new Set([...openedGroups.value, current.id]))
 }
 
-watch([activePath, visibleMenuGroups], syncOpenedGroups, { immediate: true })
+watch([activeRouteName, navigationGroups], syncOpenedGroups, { immediate: true })
 </script>
 
 <template>
@@ -97,7 +52,7 @@ watch([activePath, visibleMenuGroups], syncOpenedGroups, { immediate: true })
       <v-list-subheader class="menu-caption">Navigation</v-list-subheader>
 
       <v-list-group
-        v-for="group in visibleMenuGroups"
+        v-for="group in navigationGroups"
         :key="group.id"
         :value="group.id"
         class="menu-group"
@@ -115,7 +70,7 @@ watch([activePath, visibleMenuGroups], syncOpenedGroups, { immediate: true })
         <v-list-item
           v-for="item in group.children"
           :key="item.to"
-          :active="activePath === item.to"
+          :active="activeRouteName === item.name"
           :prepend-icon="item.icon"
           :to="item.to"
           class="menu-item"
@@ -139,7 +94,11 @@ watch([activePath, visibleMenuGroups], syncOpenedGroups, { immediate: true })
 <style scoped>
 .sidebar {
   color: #111827;
-  border-right: 1px solid #e5e7eb;
+  border-right: 1px solid rgba(148, 163, 184, 0.18);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.98)),
+    #ffffff;
+  box-shadow: 10px 0 30px rgba(15, 23, 42, 0.04);
 }
 
 .brand {
@@ -155,11 +114,12 @@ watch([activePath, visibleMenuGroups], syncOpenedGroups, { immediate: true })
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: #111827;
+  background: linear-gradient(135deg, #334155, #0f172a);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.05em;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
 }
 
 .brand__eyebrow,
@@ -212,6 +172,10 @@ watch([activePath, visibleMenuGroups], syncOpenedGroups, { immediate: true })
   margin-left: 10px;
 }
 
+:deep(.menu-group__activator .v-list-item__content) {
+  font-weight: 600;
+}
+
 :deep(.v-list-item__prepend > .v-icon) {
   color: #6b7280;
   opacity: 1;
@@ -221,9 +185,15 @@ watch([activePath, visibleMenuGroups], syncOpenedGroups, { immediate: true })
   min-height: 40px;
 }
 
+:deep(.menu-group__activator.v-list-item--active),
+:deep(.menu-group__activator.v-list-item--active:hover) {
+  background: rgba(226, 232, 240, 0.7);
+}
+
 :deep(.v-list-item--active) {
-  background: #f3f4f6;
+  background: linear-gradient(90deg, rgba(226, 232, 240, 0.9), rgba(241, 245, 249, 0.9));
   color: #111827;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.12);
 }
 
 :deep(.v-list-item--active .v-list-item__prepend > .v-icon) {
@@ -233,9 +203,10 @@ watch([activePath, visibleMenuGroups], syncOpenedGroups, { immediate: true })
 .sidebar-footer {
   margin: 20px;
   padding: 16px 16px 18px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 18px;
-  background: #f9fafb;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.96), rgba(241, 245, 249, 0.94));
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.04);
 }
 
 .sidebar-footer__label {

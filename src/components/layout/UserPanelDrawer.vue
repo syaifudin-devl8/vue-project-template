@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 
-import { useAuth } from '@/composables/useAuth'
+import { useAuth } from '@/modules/auth/composables/useAuth'
 
 const isOpen = defineModel({ type: Boolean, default: false })
 const { currentRole, currentUser, permissions } = useAuth()

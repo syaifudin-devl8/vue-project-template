@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 
-import DashboardPage from '@/pages/DashboardPage.vue'
+import DashboardPage from '@/modules/core/pages/DashboardPage.vue'
 import router from '@/router'
 
 describe('admin starter', () => {
@@ -12,11 +12,18 @@ describe('admin starter', () => {
       expect.arrayContaining([
         'login',
         'dashboard',
+        'data-management',
+        'data-engineer',
+        'data-scheduler',
+        'data-pipeline',
         'products',
         'orders',
         'customers',
         'user-panel',
         'ai-chat',
+        'rag-sources',
+        'rag-training',
+        'rag-retrieval',
         'api-keys',
         'settings',
         'uac-management',

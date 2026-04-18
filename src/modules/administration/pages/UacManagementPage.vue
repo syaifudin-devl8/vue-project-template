@@ -4,10 +4,14 @@ import { computed, ref } from 'vue'
 import AppConfirmDialog from '@/components/ui/AppConfirmDialog.vue'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import SectionCard from '@/components/ui/SectionCard.vue'
-import { useUac } from '@/composables/useUac'
+import { useUac } from '@/modules/auth/composables/useUac'
 
 const permissionOptions = [
   'dashboard.view',
+  'data-management.view',
+  'data-engineer.view',
+  'data-scheduler.view',
+  'data-pipeline.view',
   'products.view',
   'products.manage',
   'orders.view',
@@ -18,6 +22,7 @@ const permissionOptions = [
   'user-panel.view',
   'uac.manage',
   'ai-chat.view',
+  'rag.view',
   'api-keys.manage',
 ]
 
